@@ -6,9 +6,9 @@ public class HourHand : MonoBehaviour
 {
     private bool isDragging = false;
     private Camera cam;
-    public SpriteRenderer hourRenderer;
+    public SpriteRenderer hourRendererCurrent;
+    public SpriteRenderer hourRendererNext;
     public List<Sprite> hourSprite;
-    float angleMin;
 
     private void Awake()
     {
@@ -50,12 +50,12 @@ public class HourHand : MonoBehaviour
             // Xoay kim phút theo tỉ lệ
             if (min != null)
                 min.transform.Rotate(0f, 0f, deltaAngle * 12f);
-            angleMin += Mathf.Abs(deltaAngle) * 12f;
-            if (angleMin > 30f)
+            RotateHandAuto.angleMin += Mathf.Abs(deltaAngle) * 12f;
+            if (RotateHandAuto.angleMin > 15f)
             {
                 Debug.Log("Thay đổi ảnh kim giờ");
                 Debug.Log("Thay đổi ảnh kim phút");
-                angleMin = 0f;
+                RotateHandAuto.angleMin = 0f;
             }
         }
     }

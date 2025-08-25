@@ -7,7 +7,9 @@ public class MinHand : MonoBehaviour
 
     private bool isDragging = false;
     private Camera cam;
-    float angleMin;
+    public SpriteRenderer minRendererCurrent;
+    public SpriteRenderer minRendererNext;
+    public List<Sprite> minSprite;
     private void Awake()
     {
         cam = Camera.main;
@@ -44,12 +46,12 @@ public class MinHand : MonoBehaviour
         {
             // Xoay kim phút
             transform.Rotate(0f, 0f, deltaAngle);
-            angleMin += Mathf.Abs(deltaAngle);
-            if (angleMin > 30f)
+            RotateHandAuto.angleMin += Mathf.Abs(deltaAngle);
+            if (RotateHandAuto.angleMin > 15f)
             {
                 Debug.Log("Thay đổi ảnh kim giờ");
                 Debug.Log("Thay đổi ảnh kim phút");
-                angleMin = 0f;
+                RotateHandAuto.angleMin = 0f;
             }
 
             // Xoay kim giờ theo tỉ lệ
